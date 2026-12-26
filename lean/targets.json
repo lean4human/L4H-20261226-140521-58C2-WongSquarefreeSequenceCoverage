@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-140521-58C2-WongSquarefreeSequenceCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "382778934f06c4a1927380e9d55787b43f8a12576169c9ead93f6fff5624487e",
+      "source": {
+        "revision": "7c5e7e1ec850d4948c6b0d4a66a8b6fac254d553",
+        "path": "README.md",
+        "sha256": "cda4fa16fc717fd60110e67f9e46fe7679b5d6c9d77481b429abb92ba8245cf2",
+        "authors": [
+          "Joseph C. Y. Wong"
+        ],
+        "locator": "Joseph C. Y. Wong, OEIS A371473, revision thirty-one, lines five to seven, recurrence and conjecture in the second sentence of the second comment.",
+        "prior_credit": "Joseph C. Y. Wong proposed this conjecture in March 2024. Sudharsan Rajendiran recorded the definitions in Open Math Agents. A reduction by stjordanis separates the remaining prime and composite cases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every positive squarefree integer occur in this sequence? In other words, for each squarefree integer $m\\ge 1$, is there an integer $n\\ge 1$ such that $a(n)=m$?",
+          "title": "Wong’s conjecture that adding the index or taking the radical reaches every squarefree number",
+          "value": "The question tests whether one deterministic sequence visits every positive squarefree value. Repeated visits are allowed. A single missing squarefree integer would refute it."
+        },
+        "zh": {
+          "statement": "这个数列是否会取遍所有无平方因子的正整数？也就是说，对每个无平方因子数 $m\\ge 1$，是否都存在整数 $n\\ge 1$ 使得 $a(n)=m$？",
+          "title": "Wong 关于加上序号或取无平方因子核的数列能否取遍无平方因子数的猜想",
+          "value": "这条确定的递推规则能否让每个无平方因子的正整数至少出现一次？数值可以重复。只要有一个无平方因子数永远不出现，就足以否定猜想。"
+        }
+      }
+    }
+  }
 }
