@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Since the root uses a one-based convention, natural input zero corresponds to position one.",
+      "clause": "start",
+      "conclusion": "The proposition therefore includes the seed at the correct one-based position.",
+      "definitions": "That base value is the literal initial term one from the original source.",
+      "dependencies": "This clause uses natural recursion only and is independent of the two successor branches.",
+      "hypotheses": "The base clause refers to no preceding term or factorization step.",
+      "nonvacuity": "One is squarefree, so this seed supplies the first positive witness for the conjecture.",
+      "quantifiers": "The recursion has one base value at natural input zero, representing positive position one.",
+      "scope_and_credit": "Joseph C. Y. Wong gives the one-valued initial term in revision thirty-one line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested input is one and is squarefree. At the transition from twenty-eight the test fails.",
+      "clause": "test",
+      "conclusion": "The same predicate selects the two complementary branches with no overlap.",
+      "definitions": "Squarefree means that any divisor whose square divides the preceding value is a unit.",
+      "dependencies": "The test uses the fixed Mathlib Squarefree predicate, equivalent to excluding nontrivial square divisors in positive naturals.",
+      "hypotheses": "The separately checked positivity of every sequence term makes the positive natural convention applicable everywhere.",
+      "nonvacuity": "The original prefix exercises both outcomes of the test, so neither branch is vacuous.",
+      "quantifiers": "The test is applied once at every natural successor using its own immediately preceding term.",
+      "scope_and_credit": "Wong placed the branch test on the previous term. The fixed Mathlib definition matches that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At natural input zero the next positive index is two. The resulting term is three.",
+      "clause": "step",
+      "conclusion": "Its next value increases by the new position, which is the source add-the-index rule.",
+      "definitions": "The old term is m and its successor position under the one-based offset is k plus two.",
+      "dependencies": "The step uses natural addition with the checked one-based offset and the prior squarefree predicate.",
+      "hypotheses": "This branch applies exactly when the preceding value is squarefree.",
+      "nonvacuity": "The initial run of triangular numbers is witnessed by repeated addition at the early valid positions.",
+      "quantifiers": "For every current recursive index the increment condition is checked at the successor.",
+      "scope_and_credit": "The increment matches revision thirty-one line five and Wong's worked second-term example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed drop from twenty-eight to fourteen uses both distinct factors of the previous value.",
+      "clause": "otherwise",
+      "conclusion": "The new term receives precisely the radical and is squarefree by the separately checked lemma.",
+      "definitions": "The new value is the squarefree radical of the preceding term without an increment.",
+      "dependencies": "This clause invokes the product-of-distinct-primes function, with natural recurrence selecting it.",
+      "hypotheses": "Nonsquarefreeness of the previous term is its only branching premise.",
+      "nonvacuity": "Both branches actually occur in the prefix. The kernel transition first occurs between positions seven and eight.",
+      "quantifiers": "The complementary branch acts whenever the preceding value fails the squarefree test.",
+      "scope_and_credit": "Wong's worked example on line ten fixes the intended meaning of the complementary branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the empty product equals one, and for twenty-eight it equals twice seven.",
+      "clause": "kernel",
+      "conclusion": "The product is a squarefree divisor on positive inputs and agrees with the source radical.",
+      "definitions": "Prime factors are taken as a finite set, so multiplicities in the factorization do not duplicate terms.",
+      "dependencies": "The exact Open Math Agents definition and Mathlib's finite prime divisors implement the specified product.",
+      "hypotheses": "Every input used by the recursion is positive. The behavior at zero cannot affect the theorem.",
+      "nonvacuity": "A nonsquarefree value with a prime factor still yields a positive radial value.",
+      "quantifiers": "The product ranges once over the finite set of all distinct prime divisors of the supplied integer.",
+      "scope_and_credit": "A007947 gives the radical convention and Sudharsan Rajendiran supplies the pinned Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One occurs at the first position. Zero is excluded by the lower bound and is not a sequence term.",
+      "clause": "coverage",
+      "conclusion": "The conclusion requires at least one occurrence per squarefree positive integer.",
+      "definitions": "The existential index is zero-based in Lean and covers all positive positions after shifting by one.",
+      "dependencies": "This clause depends on the exact preceding recursion, the squarefree predicate and natural ordering.",
+      "hypotheses": "There is no requirement of distinctness across indices, least occurrence or bounded search.",
+      "nonvacuity": "The listed occurrence of two at 766 is a concrete witness for a further required value.",
+      "quantifiers": "Every positive squarefree natural is universally quantified, with an existential index for that same value.",
+      "scope_and_credit": "Joseph C. Y. Wong added the conjecture at revision fourteen. The later conditional reductions leave coverage unresolved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad6c83ca1051fb74aaf10811b3d693f67ffcff826b2cd212be66c74a9b69af8e",
+  "repository": "lean4human/L4H-20261226-140521-58C2-WongSquarefreeSequenceCoverage",
+  "reviewer_operation": "site-review-PWQ7ehVKENqpXuOgKPIp3opddO8iyxiYWHDvfh5xmQg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six checks reproduce the seed, positive offset, squarefree test, both successor branches, exact product of distinct prime divisors and unbounded existential occurrence for each positive squarefree target. The independently checked examples exercise both branches and the first delayed occurrence. The Lean sequence preserves positivity, so there is no out-of-domain application to zero. The prior partial result guarantees only the frequent nonsquarefree terms and leaves the coverage hypotheses unproved.",
+  "source_digest": "cda4fa16fc717fd60110e67f9e46fe7679b5d6c9d77481b429abb92ba8245cf2",
+  "target_id": "proposition"
+}
